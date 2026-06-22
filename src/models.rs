@@ -22,7 +22,7 @@ pub struct InstanceList {
     pub max_page: u32,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct Instance {
     pub uuid: String,
     pub name: String,
@@ -34,7 +34,7 @@ pub struct Instance {
     pub cg_application_info: ApplicationInfo,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct ApplicationInfo {
     pub application_uuid: String,
     pub application_name: String,
@@ -42,7 +42,7 @@ pub struct ApplicationInfo {
     pub current_version: String,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct Snapshot {
     pub region_sign: String,
     pub payg_price: u64,
