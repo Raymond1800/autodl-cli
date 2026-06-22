@@ -13,7 +13,7 @@ pub struct Envelope<T> {
     pub request_id: String,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Serialize)]
 pub struct InstanceList {
     pub list: Vec<Instance>,
     pub page_index: u32,
