@@ -1,8 +1,3 @@
-// Model types for the AutoDL application-instance API. These are not wired into
-// the CLI yet (client + commands land in later tasks); the allow keeps the
-// library build/clippy clean until each type gains its first caller.
-#![allow(dead_code)]
-
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Deserialize)]

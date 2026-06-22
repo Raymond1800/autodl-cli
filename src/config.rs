@@ -1,13 +1,12 @@
-// Token resolution (flag > env > config file). Not wired into main yet; the
-// allow keeps the binary build/clippy clean until the login/command flow lands.
-#![allow(dead_code)]
-
 use anyhow::{anyhow, Result};
 use std::path::PathBuf;
 
 #[derive(Debug, Clone)]
 pub struct ResolvedToken {
     pub value: String,
+    // Retained for future diagnostics (e.g. "using token from $AUTODL_TOKEN").
+    // No caller reads it today; allow keeps dead-code analysis quiet.
+    #[allow(dead_code)]
     pub source: TokenSource,
 }
 

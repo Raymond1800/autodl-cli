@@ -1,7 +1,3 @@
-// HTTP client wrapping all AutoDL API endpoints. Callers (commands) land in a
-// later task; the allow keeps the binary build/clippy clean until then.
-#![allow(dead_code)]
-
 use anyhow::{anyhow, Result};
 use reqwest::Client as Http;
 

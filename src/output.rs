@@ -1,8 +1,3 @@
-// Output helpers: pretty JSON and comfy-table renderings of instance lists and
-// snapshots. Not wired into main yet; the allow keeps the binary build/clippy
-// clean until the command layer lands.
-#![allow(dead_code)]
-
 use crate::models::{Instance, Snapshot};
 use comfy_table::{ContentArrangement, Table};
 
