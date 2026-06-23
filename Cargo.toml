@@ -1,8 +1,17 @@
 [package]
-name = "autodl_cli"
+name = "autodl-cli"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
+authors = ["Raymond1800"]
+license = "Apache-2.0"
+description = "Command-line client for the AutoDL application-instance API (list, create, snapshot, status, power, release)."
+repository = "https://github.com/Raymond1800/autodl-cli"
+homepage = "https://github.com/Raymond1800/autodl-cli"
+documentation = "https://github.com/Raymond1800/autodl-cli#readme"
+readme = "README.md"
+keywords = ["autodl", "cli", "gpu", "cloud", "api-client"]
+categories = ["command-line-utilities", "api-bindings"]
 
 [dependencies]
 anyhow = "1"
@@ -16,3 +25,7 @@ tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
 [dev-dependencies]
 wiremock = "0.6"
+
+[[bin]]
+name = "autodl-cli"
+path = "src/main.rs"

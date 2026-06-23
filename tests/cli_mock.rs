@@ -3,7 +3,7 @@ use wiremock::matchers::{method, path};
 use wiremock::{Mock, MockServer, ResponseTemplate};
 
 fn cli() -> String {
-    env!("CARGO_BIN_EXE_autodl_cli").to_string()
+    env!("CARGO_BIN_EXE_autodl-cli").to_string()
 }
 
 #[tokio::test]

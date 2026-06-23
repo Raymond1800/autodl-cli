@@ -2,7 +2,7 @@ use std::process::Command;
 
 #[test]
 fn help_succeeds_and_lists_subcommands() {
-    let bin = env!("CARGO_BIN_EXE_autodl_cli");
+    let bin = env!("CARGO_BIN_EXE_autodl-cli");
     let out = Command::new(bin).arg("--help").output().expect("run binary");
     assert!(out.status.success(), "stderr: {}", String::from_utf8_lossy(&out.stderr));
     let stdout = String::from_utf8_lossy(&out.stdout);
@@ -13,7 +13,7 @@ fn help_succeeds_and_lists_subcommands() {
 
 #[test]
 fn missing_subcommand_exits_nonzero() {
-    let bin = env!("CARGO_BIN_EXE_autodl_cli");
+    let bin = env!("CARGO_BIN_EXE_autodl-cli");
     let out = Command::new(bin).output().expect("run binary");
     assert!(!out.status.success(), "expected non-zero exit when no subcommand given");
 }

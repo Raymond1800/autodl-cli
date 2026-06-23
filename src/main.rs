@@ -8,7 +8,7 @@ use anyhow::Result;
 use clap::{Parser, Subcommand};
 
 #[derive(Parser)]
-#[command(name = "autodl_cli", version, about = "Manage AutoDL application instances")]
+#[command(name = "autodl-cli", version, about = "Manage AutoDL application instances")]
 struct Cli {
     /// Output raw JSON instead of a table
     #[arg(long, global = true)]

@@ -1,6 +1,6 @@
-# autodl_cli
+# autodl-cli
 
-`autodl_cli` is a small command-line client for the [AutoDL application-instance
+`autodl-cli` is a small command-line client for the [AutoDL application-instance
 API](https://www.autodl.art/docs/app_api/). It wraps the seven endpoints under
 `/api/v1/adl_dev/dev/instance/pro/` (list, create, snapshot, status, power_on,
 power_off, release) plus a `login` command for token storage, and renders
@@ -9,34 +9,37 @@ results as human-readable tables or raw JSON for scripting.
 ## Install
 
 ```bash
-# Build and install into ~/.cargo/bin
+# From crates.io
+cargo install autodl-cli
+
+# From source
 cargo install --path .
 
 # Or build a release binary and use it directly
 cargo build --release
-./target/release/autodl_cli --help
+./target/release/autodl-cli --help
 ```
 
 ## Quick start
 
 ```bash
-autodl_cli login <token>          # save token to ~/.config/autodl_cli/config.toml
-autodl_cli list                   # show running instances as a table
-autodl_cli status pro-76576c61fdf1   # print one instance's status
+autodl-cli login <token>             # save token to ~/.config/autodl_cli/config.toml
+autodl-cli list                      # show running instances as a table
+autodl-cli status pro-76576c61fdf1   # print one instance's status
 ```
 
 ## Commands
 
 | Command                                   | Description                                         |
 | ----------------------------------------- | --------------------------------------------------- |
-| `autodl_cli login <token>`                | Save the API token to the config file.              |
-| `autodl_cli list [--page N] [--size N]`   | List instances as a table.                          |
-| `autodl_cli create --application <uuid> --gpu-spec <id>` | Create an instance (see options below). |
-| `autodl_cli info <instance-id>`           | Show instance snapshot (SSH, Jupyter, prices).      |
-| `autodl_cli status <instance-id>`         | Print the status string (e.g. `running`).           |
-| `autodl_cli start <instance-id>`          | Power on. Prints `OK`.                              |
-| `autodl_cli stop <instance-id>`           | Power off. Prints `OK`.                             |
-| `autodl_cli rm <instance-id> [--yes/-y]`  | Release (delete); prompts unless `--yes`.           |
+| `autodl-cli login <token>`                | Save the API token to the config file.              |
+| `autodl-cli list [--page N] [--size N]`   | List instances as a table.                          |
+| `autodl-cli create --application <uuid> --gpu-spec <id>` | Create an instance (see options below). |
+| `autodl-cli info <instance-id>`           | Show instance snapshot (SSH, Jupyter, prices).      |
+| `autodl-cli status <instance-id>`         | Print the status string (e.g. `running`).           |
+| `autodl-cli start <instance-id>`          | Power on. Prints `OK`.                              |
+| `autodl-cli stop <instance-id>`           | Power off. Prints `OK`.                             |
+| `autodl-cli rm <instance-id> [--yes/-y]`  | Release (delete); prompts unless `--yes`.           |
 
 ### `create` options
 
@@ -62,6 +65,9 @@ First match wins:
 
 If none is found, the CLI exits non-zero with a guidance message.
 
+Note: the binary name uses a hyphen (`autodl-cli`) but the config directory
+keeps the underscore (`autodl_cli`) for XDG compatibility.
+
 ## Output formats
 
 By default, `list` and `info` render tables; `status`/`create`/`start`/`stop`/
@@ -85,4 +91,4 @@ These come from the API docs appendix and are passed verbatim to
 
 ## License
 
-TBD.
+Apache-2.0. See [LICENSE](LICENSE).

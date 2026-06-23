@@ -14,7 +14,7 @@ This document is the checklist for hitting the **real** AutoDL API at
 Either persist it for future runs:
 
 ```bash
-cargo run -- login <token>
+autodl-cli login <token>
 ```
 
 or export it just for this shell:
@@ -28,25 +28,35 @@ export AUTODL_TOKEN=<token>
 Each item is one command plus what to verify. Replace `pro-<id>` with a real
 instance UUID from `list`.
 
-1. **`cargo run -- list`** - a table renders with real instances, or the
+1. **`autodl-cli list`** - a table renders with real instances, or the
    "no instances" / empty-list path is exercised without error.
-2. **`cargo run -- list --json | jq .`** - the output parses as JSON and
-   contains `code`, `data.list`, `request_id`.
-3. **`cargo run -- info pro-<id>`** - snapshot table shows the SSH command,
+2. **`autodl-cli list --json | jq .`** - the output parses as JSON and
+   contains the list data and `request_id`.
+3. **`autodl-cli info pro-<id>`** - snapshot table shows the SSH command,
    root password, Jupyter URL, GPU name, and prices.
-4. **`cargo run -- status pro-<id>`** - prints the status string (e.g.
+4. **`autodl-cli status pro-<id>`** - prints the status string (e.g.
    `running`, `shutdown`).
-5. **`cargo run -- create --application <uuid> --gpu-spec pro6000-p --dry-run`**
+5. **`autodl-cli create --application <uuid> --gpu-spec pro6000-p --dry-run`**
    - prints the serialized request body and makes **no** HTTP call (no
    instance is created).
-6. **`cargo run -- stop pro-<id>`** then **`cargo run -- start pro-<id>`** - both
+6. **`autodl-cli stop pro-<id>`** then **`autodl-cli start pro-<id>`** - both
    print `OK` (or the live-API acknowledgement shape).
-7. **`cargo run -- rm pro-<id>`** on a disposable test instance - prompts for
+7. **`autodl-cli rm pro-<id>`** on a disposable test instance - prompts for
    confirmation; `--yes` (or `-y`) skips the prompt and prints `OK`.
 
-## Verification status (this build)
+## Verification status
 
-Verified by automated tests (mock server, not live API):
+**Verified against the live API (2026-06-23):**
+
+- `list` returns real instances (`pro-7815c1680dad`, etc.) and renders as
+  a table.
+- `status pro-<id>` returns the status string (e.g. `shutdown`).
+- `info pro-<id>` returns the full snapshot (SSH command, Jupyter URL,
+  prices, password).
+- Auth format must be `Authorization: <raw-token>` (no `Bearer ` prefix) -
+  see `src/client.rs`.
+
+**Verified by automated tests (mock server):**
 
 - Auth header sent on every request (`client::tests::auth_header_is_sent`).
 - Non-Success `code` surfaces `msg` + `request_id` in the error
@@ -57,12 +67,7 @@ Verified by automated tests (mock server, not live API):
 - `--help` lists all 8 subcommands and a bare invocation exits non-zero
   (`tests/smoke.rs`).
 
-**Needs live verification** (no real token available during this build):
+**Still unverified against the live API:**
 
-- All seven checklist items above.
-- Specifically, the GET-with-body question: the API docs show `snapshot` and
-  `status` as `GET` with a request body. `reqwest` does not send bodies on GET
-  cleanly, so the client sends `instance_uuid` as a query parameter instead
-  (see `src/client.rs`). If the live API rejects query-param form, the
-  `get_snapshot` and `get_status` methods will need to be revisited (likely
-  switching to POST or hand-rolling the GET body).
+- `create` (real instance creation - costs money, skipped).
+- `start` / `stop` / `rm` - destructive or state-changing, skipped.
