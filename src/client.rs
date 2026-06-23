@@ -32,7 +32,7 @@ impl Client {
         let resp = self
             .http
             .get(&url)
-            .bearer_auth(&self.token)
+            .header("Authorization", &self.token)
             .query(query)
             .send()
             .await?;
@@ -49,7 +49,7 @@ impl Client {
         let resp = self
             .http
             .post(&url)
-            .bearer_auth(&self.token)
+            .header("Authorization", &self.token)
             .json(body)
             .send()
             .await?;
@@ -75,8 +75,8 @@ impl Client {
 
     pub async fn get_snapshot(&self, instance_uuid: String) -> Result<Snapshot> {
         // API docs show GET with a body; reqwest doesn't support bodies on GET
-        // cleanly, so we send instance_uuid as a query parameter. Verified
-        // against live API during smoke testing (docs/manual-smoke.md).
+        // cleanly. instance_uuid is sent as a query parameter. Verified against
+        // the live API.
         self.get(
             "/api/v1/adl_dev/dev/instance/pro/snapshot",
             &[("instance_uuid", instance_uuid.as_str())],
@@ -124,7 +124,7 @@ impl Client {
         let resp = self
             .http
             .post(&url)
-            .bearer_auth(&self.token)
+            .header("Authorization", &self.token)
             .json(body)
             .send()
             .await?;
@@ -184,7 +184,7 @@ mod tests {
         let server = MockServer::start().await;
         Mock::given(method("POST"))
             .and(path("/api/v1/adl_dev/dev/instance/pro/list"))
-            .and(header("authorization", "Bearer my-token"))
+            .and(header("authorization", "my-token"))
             .respond_with(ResponseTemplate::new(200).set_body_json(serde_json::json!({
                 "code": "Success",
                 "data": {
